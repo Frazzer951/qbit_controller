@@ -1,4 +1,4 @@
-FROM rust:1.98-alpine AS builder
+FROM rust:1.99-alpine AS builder
 
 RUN apk add --no-cache musl-dev
 
@@ -16,7 +16,7 @@ COPY src ./src
 
 RUN touch src/main.rs && cargo build --release --locked
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache ca-certificates && \
     addgroup -g 1000 -S qbit && \
